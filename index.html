@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>My Blog</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">홈</a></li>
+                    <li><a href="#posts" class="nav-link">게시물</a></li>
+                    <li><a href="#about" class="nav-link">소개</a></li>
+                    <li><button id="write-btn" class="write-btn">글쓰기</button></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">당신의 이야기를 들려주세요</h2>
+            <p class="hero-subtitle">생각을 나누고 영감을 얻는 공간</p>
+            <div class="hero-buttons">
+                <a href="#posts" class="btn btn-primary">게시물 보기</a>
+                <button class="btn btn-secondary" id="start-writing">글쓰기 시작</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Posts -->
+    <section class="featured-posts">
+        <div class="container">
+            <h3>추천 게시물</h3>
+            <div class="featured-grid" id="featured-grid">
+                <!-- Featured posts will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Section -->
+    <section id="posts" class="posts-section">
+        <div class="container">
+            <div class="posts-header">
+                <h3>최신 게시물</h3>
+                <div class="filter-options">
+                    <select id="category-filter">
+                        <option value="all">모든 카테고리</option>
+                        <option value="tech">기술</option>
+                        <option value="life">라이프스타일</option>
+                        <option value="design">디자인</option>
+                        <option value="business">비즈니스</option>
+                    </select>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="검색...">
+                        <button id="search-btn">🔍</button>
+                    </div>
+                </div>
+            </div>
+            <div class="posts-grid" id="posts-grid">
+                <!-- Blog posts will be dynamically added here -->
+            </div>
+            <div class="load-more">
+                <button id="load-more-btn" class="btn btn-outline">더 보기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>블로그 소개</h3>
+                    <p>안녕하세요! 이 블로그는 다양한 주제에 대한 생각과 경험을 공유하는 공간입니다. 기술, 라이프스타일, 디자인, 비즈니스 등 다양한 카테고리의 콘텐츠를 통해 함께 성장하고 영감을 얻어가는 것을 목표로 합니다.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number" id="total-posts">0</span>
+                            <span class="stat-label">게시물</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="total-views">0</span>
+                            <span class="stat-label">조회수</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="total-likes">0</span>
+                            <span class="stat-label">좋아요</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <span>📝</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>My Blog</h4>
+                    <p>당신의 이야기를 들려주세요</p>
+                </div>
+                <div class="footer-section">
+                    <h4>링크</h4>
+                    <ul>
+                        <li><a href="#home">홈</a></li>
+                        <li><a href="#posts">게시물</a></li>
+                        <li><a href="#about">소개</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>연락처</h4>
+                    <p>이메일: blog@example.com</p>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 My Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Post Modal (for writing/editing posts) -->
+    <div id="post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">새 게시물 작성</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="post-form">
+                <div class="form-group">
+                    <label for="post-title">제목</label>
+                    <input type="text" id="post-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-category">카테고리</label>
+                    <select id="post-category" required>
+                        <option value="tech">기술</option>
+                        <option value="life">라이프스타일</option>
+                        <option value="design">디자인</option>
+                        <option value="business">비즈니스</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="post-content">내용</label>
+                    <textarea id="post-content" rows="10" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-tags">태그 (쉼표로 구분)</label>
+                    <input type="text" id="post-tags" placeholder="예: 웹개발, JavaScript, 프론트엔드">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">취소</button>
+                    <button type="submit" class="btn btn-primary">게시</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div id="post-detail-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="post-detail-title"></h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="post-detail-content">
+                <div class="post-meta">
+                    <span class="post-category" id="post-detail-category"></span>
+                    <span class="post-date" id="post-detail-date"></span>
+                    <span class="post-views" id="post-detail-views"></span>
+                </div>
+                <div class="post-tags" id="post-detail-tags"></div>
+                <div class="post-body" id="post-detail-body"></div>
+                <div class="post-actions">
+                    <button class="btn btn-outline like-btn">👍 좋아요</button>
+                    <button class="btn btn-outline share-btn">🔗 공유</button>
+                    <button class="btn btn-outline edit-btn">✏️ 수정</button>
+                    <button class="btn btn-outline delete-btn">🗑️ 삭제</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
